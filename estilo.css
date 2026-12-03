@@ -1,0 +1,170 @@
+:root {
+  --pine: #17251d;
+  --deep: #101812;
+  --forest: #23342a;
+  --paper: #f5f1e6;
+  --cream: #fdf9ee;
+  --gold: #dfc28b;
+  --photo-border: #aa8e5d;
+  --soft: #c9d0c2;
+  --olive: #52614e;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; background: var(--pine); color: var(--cream); font: 1rem/1.65 var(--sans); }
+body:has(dialog[open]) { overflow: hidden; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+h2 { font-size: clamp(2.75rem, 5.5vw, 5.4rem); line-height: 1; letter-spacing: -.065em; }
+h2 em { font-weight: 400; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #b87421; outline-offset: 4px; }
+.wrap { width: min(100% - 7.5rem, 1240px); margin-inline: auto; }
+.section { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.skip { position: fixed; z-index: 9; top: 12px; left: 12px; padding: .6rem 1rem; background: var(--cream); color: var(--deep); transform: translateY(-160%); }
+.skip:focus { transform: translateY(0); }
+
+.header { position: sticky; z-index: 3; top: 0; background: var(--pine); border-bottom: 1px solid #e5cf9b2b; }
+.masthead { min-height: 73px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.brand { align-self: stretch; width: 112px; display: grid; place-items: center; background: #fbf8ef; flex: none; }
+.brand img { width: 102px; height: 68px; object-fit: contain; }
+.nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(1.1rem, 3vw, 2.85rem); font-size: .89rem; }
+.nav a { text-decoration: none; transition: color .2s, background .2s; white-space: nowrap; }
+.nav a:hover { color: var(--gold); }
+.nav .nav-contact { border: 1px solid #dfc28b86; padding: .5rem .85rem; }
+.nav .nav-contact:hover { background: var(--gold); color: var(--deep); }
+
+.hero { position: relative; isolation: isolate; min-height: min(690px, max(580px, 76svh)); display: grid; align-items: center; overflow: hidden; background: #344c38; }
+.hero-photo, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero-photo { object-fit: cover; object-position: center top; transform: scale(1.23); transform-origin: 60% top; }
+.hero::before { content: ''; position: absolute; inset: clamp(8px, 1.3vw, 20px); border: 1px solid #dfc28bb0; pointer-events: none; }
+.hero::after { content: ''; background: linear-gradient(90deg, #0d1711ec 0%, #0d1912b8 27%, #0e191445 58%, #11181406 100%), linear-gradient(0deg, #101b13ab, transparent 50%); }
+.hero-inner { position: relative; padding-block: 4.5rem 5rem; }
+.hero h1 { font-size: clamp(4.1rem, 9.05vw, 9rem); line-height: .81; letter-spacing: -.08em; text-wrap: nowrap; }
+.hero h1 span { display: block; margin: 0 0 1.1rem .2rem; color: var(--gold); font: 650 .82rem/1 var(--sans); letter-spacing: .29em; text-transform: uppercase; }
+.hero h1 em { display: block; color: var(--gold); font-size: .72em; line-height: 1.05; font-weight: inherit; letter-spacing: -.065em; }
+.hero p { margin: 1.65rem 0 1.7rem; max-width: 28rem; font-size: 1.04rem; color: #f7f3e9; text-wrap: pretty; }
+.button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: .6rem 1.2rem; background: var(--gold); color: var(--deep); text-decoration: none; font-weight: 650; font-size: .91rem; transition: background .2s; }
+.button:hover { background: var(--cream); }
+
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.85rem; }
+.section-heading p { max-width: 23rem; text-wrap: pretty; }
+.team { background: var(--paper); color: var(--pine); }
+.team-heading h2 em, .gallery-heading h2 em { color: var(--olive); }
+.team-heading p, .gallery-heading p { color: #475347; }
+.portraits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.rider { position: relative; isolation: isolate; min-height: 475px; overflow: hidden; display: flex; align-items: flex-end; background: #36433b; }
+.rider::before, .rider::after { position: absolute; inset: 0; content: ''; }
+.rider::before { z-index: -3; background: radial-gradient(ellipse at 62% 29%, #73816e, #37483c 59%, #22372c); }
+.rider-gerson::before { background: radial-gradient(ellipse at 62% 30%, #a29472, #5b5d43 56%, #363f2d); }
+.rider::after { z-index: -1; background: linear-gradient(0deg, #111a15 1%, #111a15f2 21%, #111a1570 47%, #111a1500 72%); }
+.rider img { position: absolute; z-index: -2; top: 1.5rem; left: 50%; width: min(70%, 355px); height: auto; transform: translateX(-50%); }
+.rider-gerson img { top: 1.2rem; width: min(74%, 390px); }
+.rider-copy { padding: 2rem; color: var(--cream); }
+.rider h3 { font-size: clamp(2.9rem, 5vw, 4.7rem); line-height: .9; letter-spacing: -.065em; }
+.rider-name { margin-top: .6rem; color: var(--gold); font-size: .9rem; font-weight: 650; }
+.rider-bio { margin-top: .55rem; max-width: 30rem; color: #e8e9df; }
+
+.enduro { background: var(--pine); }
+.enduro-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2.4rem, 7vw, 7rem); align-items: center; }
+.enduro-photo { height: 100%; min-height: 460px; position: relative; }
+.enduro-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
+.enduro h2 { max-width: 9ch; }
+.enduro h2 em, .races h2 em, .footer h2 em { color: var(--gold); }
+.enduro-copy > p { margin-block: 1.4rem 1.5rem; color: var(--soft); }
+.enduro dl { border-top: 1px solid #e5cf9b45; margin-bottom: 1.25rem; }
+.enduro dl div { display: grid; grid-template-columns: 6.8rem 1fr; gap: .75rem; padding-block: .75rem; border-bottom: 1px solid #e5cf9b45; }
+.enduro dt { color: var(--gold); font-weight: 650; }
+.enduro dd { color: var(--soft); }
+.text-link { text-underline-offset: .27em; }
+.text-link:hover { color: var(--gold); }
+
+.rider, .enduro-photo, .gallery-photo { border: 2px solid var(--photo-border); }
+
+.gallery { background: #e9e8db; color: var(--pine); }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(145px, 20vw, 265px); grid-auto-flow: dense; gap: .75rem; }
+.gallery-photo { display: block; overflow: hidden; background: var(--forest); position: relative; }
+.gallery-photo:focus-visible { z-index: 1; }
+.gallery-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease, filter .35s ease; }
+.gallery-photo:hover img { transform: scale(1.045); filter: brightness(1.06); }
+.gallery-wide { grid-column: span 2; }
+.gallery-tall { grid-row: span 2; }
+.second-tall { grid-column: 1; }
+.gallery-last { grid-column: span 2; }
+
+.races { background: var(--forest); }
+.races-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 5vw, 4rem); }
+.races h2 { max-width: 9ch; }
+.races-list article { padding-block: 1.1rem; border-top: 1px solid #e5cf9b50; }
+.races-list article:last-child { border-bottom: 1px solid #e5cf9b50; }
+.races-list h3 { font-size: 1.55rem; }
+.races-list p { color: var(--soft); }
+
+.footer { padding-top: 4.5rem; background: var(--deep); }
+.footer-layout { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+.footer h2 { font-size: clamp(2.5rem, 4.5vw, 4rem); }
+.footer p { margin-top: .95rem; color: var(--soft); }
+.contacts { font-style: normal; display: grid; gap: .75rem; }
+.contacts a { display: grid; gap: .15rem; border-top: 1px solid #e5cf9b45; padding: .65rem .5rem; text-decoration: none; }
+.contacts strong { font-size: .92rem; font-weight: 650; }
+.contacts span { color: var(--gold); font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.contacts a:hover span, .footer-bottom a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.footer-bottom { margin-top: 3rem; border-top: 1px solid #e5cf9b45; padding-block: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--soft); font-size: .85rem; }
+.footer-bottom a { text-decoration: none; }
+
+.lightbox { color: var(--cream); background: var(--deep); border: 1px solid #dfc28b60; width: min(94%, 1050px); max-width: none; max-height: 94dvh; padding: 0; }
+.lightbox::backdrop { background: #08100bdd; }
+.lightbox-inner { padding: .75rem; display: grid; gap: .65rem; }
+.lightbox figure { text-align: center; }
+.lightbox img { margin-inline: auto; width: auto; max-width: 100%; max-height: 66dvh; object-fit: contain; border: 2px solid var(--photo-border); }
+.lightbox figcaption { margin-top: .6rem; color: var(--soft); }
+.lightbox button { border: 1px solid #dfc28b85; background: transparent; padding: .35rem .85rem; cursor: pointer; }
+.lightbox button:hover { background: var(--gold); color: var(--deep); }
+.photo-close { justify-self: end; }
+.photo-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+
+@media (max-width: 900px) {
+  .wrap { width: min(100% - 3.25rem, 1240px); }
+  .section-heading { align-items: start; flex-direction: column; gap: 1rem; }
+  .enduro-layout { gap: 2rem; }
+  .enduro-photo { min-height: 385px; }
+  .rider { min-height: 430px; }
+  .rider-copy { padding: 1.35rem; }
+}
+
+@media (max-width: 680px) {
+  html { scroll-padding-top: 116px; }
+  .wrap { width: calc(100% - 2rem); }
+  .masthead { flex-direction: column; align-items: stretch; gap: 0; }
+  .brand { align-self: center; width: 94px; }
+  .brand img { width: 88px; height: 58px; }
+  .nav { justify-content: center; flex-wrap: wrap; gap: .18rem .85rem; padding: .4rem 0 .5rem; font-size: .81rem; }
+  .nav a { padding-block: .12rem; }
+  .nav .nav-contact { padding: 0; border: 0; }
+  .hero { min-height: 670px; align-items: end; }
+  .hero-photo { object-position: 60% top; transform: scale(1.16); }
+  .hero::after { background: linear-gradient(0deg, #0d1711f5 2%, #0d1912b0 31%, #0e191420 70%); }
+  .hero-inner { padding-block: 2rem 2.6rem; }
+  .hero h1 { font-size: clamp(2.75rem, 13.1vw, 5.3rem); }
+  .hero h1 span { margin-bottom: .85rem; }
+  .hero p { margin: .95rem 0 1.25rem; }
+  .portraits, .enduro-layout, .races-layout, .footer-layout { grid-template-columns: 1fr; }
+  .rider { min-height: 430px; }
+  .enduro-photo { min-height: 0; aspect-ratio: 1.2; }
+  .enduro h2 { max-width: 11ch; }
+  .enduro dl div { grid-template-columns: 5.5rem 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(135px, 37vw, 225px); gap: .45rem; }
+  .gallery-tall { grid-row: auto; }
+  .second-tall { grid-column: auto; }
+  .footer { padding-top: 3rem; }
+  .footer-layout { gap: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
